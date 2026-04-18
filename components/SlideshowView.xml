@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="SlideshowView" extends="Group">
+  <script type="text/brightscript" uri="pkg:/components/SlideshowView.brs" />
+
+  <interface>
+    <field id="imageList"     type="stringarray" />
+    <field id="slideDuration" type="float"       value="5.0" />
+    <field id="shuffle"       type="boolean"     value="false" />
+    <field id="exitRequested" type="boolean"     value="false" />
+  </interface>
+
+  <children>
+    <!-- Background -->
+    <Rectangle id="bg" color="#000000" width="1920" height="1080" />
+
+    <!-- Two full-screen Poster nodes for crossfade -->
+    <Poster id="posterA" width="1920" height="1080" loadDisplayMode="scaleToZoom" />
+    <Poster id="posterB" width="1920" height="1080" loadDisplayMode="scaleToZoom" opacity="0" />
+
+    <!-- Crossfade animation: fade out A, fade in B -->
+    <Animation id="fadeAnim" duration="0.8" easeFunction="linear" repeat="false">
+      <FloatFieldInterpolator
+        id="fadeOutA"
+        key="[0, 1]"
+        keyValue="[1.0, 0.0]"
+        fieldToInterp="posterA.opacity"
+      />
+      <FloatFieldInterpolator
+        id="fadeInB"
+        key="[0, 1]"
+        keyValue="[0.0, 1.0]"
+        fieldToInterp="posterB.opacity"
+      />
+    </Animation>
+
+    <!-- Auto-advance timer (duration in milliseconds) -->
+    <Timer id="slideTimer" repeat="true" duration="5000" />
+
+    <!-- OSD overlay: image counter + shuffle indicator -->
+    <Rectangle id="osdBg" translation="[0, 1030]" width="1920" height="50" color="#000000" opacity="0.6" />
+    <Label
+      id="osdLabel"
+      translation="[960, 1030]"
+      horizAlign="center"
+      vertAlign="center"
+      color="#FFFFFF"
+      font="font:SmallSystemFont"
+    />
+  </children>
+</component>

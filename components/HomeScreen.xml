@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="HomeScreen" extends="Group">
+  <script type="text/brightscript" uri="pkg:/components/HomeScreen.brs" />
+
+  <interface>
+    <field id="imageList"     type="stringarray" />
+    <field id="slideDuration" type="float"       value="5.0" />
+    <field id="shuffle"       type="boolean"     value="false" />
+  </interface>
+
+  <children>
+    <!-- Background -->
+    <Rectangle id="bg" color="#000000" width="1920" height="1080" />
+
+    <!-- Title -->
+    <Label
+      id="titleLabel"
+      text="RokuArt"
+      translation="[960, 120]"
+      horizAlign="center"
+      vertAlign="center"
+      font="font:LargeBoldSystemFont"
+      color="#FFFFFF"
+    />
+
+    <!-- USB Button -->
+    <Rectangle id="btnUsb" translation="[610, 350]" width="700" height="100" color="#333333">
+      <Label
+        id="lblUsb"
+        text="Browse USB Drive"
+        translation="[350, 50]"
+        horizAlign="center"
+        vertAlign="center"
+        color="#FFFFFF"
+        font="font:MediumBoldSystemFont"
+      />
+    </Rectangle>
+
+    <!-- URL Button -->
+    <Rectangle id="btnUrl" translation="[610, 500]" width="700" height="100" color="#333333">
+      <Label
+        id="lblUrl"
+        text="Load from URL"
+        translation="[350, 50]"
+        horizAlign="center"
+        vertAlign="center"
+        color="#FFFFFF"
+        font="font:MediumBoldSystemFont"
+      />
+    </Rectangle>
+
+    <!-- Settings row -->
+    <Rectangle id="settingsRow" translation="[460, 700]" width="1000" height="80" color="#1A1A1A">
+      <Label
+        id="lblDuration"
+        text="Slide Duration: 5s"
+        translation="[30, 40]"
+        vertAlign="center"
+        color="#CCCCCC"
+        font="font:SmallSystemFont"
+      />
+      <Label
+        id="lblShuffle"
+        text="Shuffle: OFF"
+        translation="[600, 40]"
+        vertAlign="center"
+        color="#CCCCCC"
+        font="font:SmallSystemFont"
+      />
+    </Rectangle>
+
+    <!-- Keyboard for URL entry (hidden by default) -->
+    <Keyboard id="urlKeyboard" translation="[460, 200]" visible="false" />
+
+    <!-- Status label -->
+    <Label
+      id="statusLabel"
+      text=""
+      translation="[960, 900]"
+      horizAlign="center"
+      vertAlign="center"
+      color="#FFAA00"
+      font="font:SmallSystemFont"
+    />
+
+    <!-- Focus highlight -->
+    <Rectangle id="focusRing" width="704" height="104" color="#00A0E0" opacity="0.4" />
+  </children>
+</component>

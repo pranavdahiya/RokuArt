@@ -1,0 +1,10 @@
+services:
+  rokuart-server:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./photos:/images:ro
+    environment:
+      - HOST_IP=${HOST_IP:-localhost}
+      - PORT=8080

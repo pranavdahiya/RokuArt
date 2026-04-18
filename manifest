@@ -1,0 +1,14 @@
+title=RokuArt
+subtitle=Photo Slideshow Channel
+major_version=1
+minor_version=0
+build_version=1
+
+mm_icon_focus_hd=pkg:/images/Icon_HD.png
+mm_icon_focus_sd=pkg:/images/Icon_SD.png
+
+splash_screen_fhd=pkg:/images/splash_hd.jpg
+splash_color=#000000
+splash_min_time=1000
+
+ui_resolutions=fhd
